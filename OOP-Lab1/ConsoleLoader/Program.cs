@@ -1,47 +1,49 @@
-using Model;
+
 using System;
 using System.Collections.Generic;
+using Model;
 
-// Создание двух списков персон
+// Создание двух списков персон.
 PersonList firstList = new PersonList();
 PersonList secondList = new PersonList();
 
-// Создание персон для первого списка
+// Создание персон для первого списка.
 Person firstPerson1 = new Person("Иван", "Иванов", 25, Gender.Male);
 Person firstPerson2 = new Person("Анна", "Петрова", 22, Gender.Female);
 Person firstPerson3 = new Person("Сергей", "Сидоров", 30, Gender.Male);
 
-// Добавление персон в первый список
+// Добавление персон в первый список.
 firstList.AddPerson(firstPerson1);
 firstList.AddPerson(firstPerson2);
 firstList.AddPerson(firstPerson3);
 
-// Создание персон для второго списка
+// Создание персон для второго списка.
 Person secondPerson1 = new Person("Мария", "Герасимова", 28, Gender.Female);
 Person secondPerson2 = new Person("Дмитрий", "Кондратьев", 35, Gender.Male);
 Person secondPerson3 = new Person("Елена", "Соловьёва", 26, Gender.Female);
 
-// Добавление персон во второй список
+// Добавление персон во второй список.
 secondList.AddPerson(secondPerson1);
 secondList.AddPerson(secondPerson2);
 secondList.AddPerson(secondPerson3);
 
-// Вывод исходного содержимого обоих списков
+// Вывод исходного содержимого обоих списков.
 PrintPersonList(firstList, "Первый список персон:");
 PrintPersonList(secondList, "Второй список персон:");
 
 WaitForKeyPress();
 
-// Создание и добавление новой персоны в первый список
+// Создание и добавление новой персоны в первый список.
 Person newPerson = new Person(
 	"Елена", "Морозова", 27, Gender.Female);
+
 firstList.AddPerson(newPerson);
 //TODO: duplication +
 PrintPersonList(firstList, "\nПервый список персон:");
 
 WaitForKeyPress();
 
-// Получение персоны из первого списка и добавление той же персоны во второй список
+// Получение персоны из первого списка и добавление той же персоны во второй список.
 Person copiedPerson = firstList.GetPersonAt(1);
 secondList.AddPerson(copiedPerson);
 
@@ -56,7 +58,7 @@ Console.WriteLine(
 
 WaitForKeyPress();
 
-// Удаление персоны из первого списка и проверка её наличия во втором списке
+// Удаление персоны из первого списка и проверка её наличия во втором списке.
 Person delPerson = firstList.GetPersonAt(1);
 firstList.RemovePerson(delPerson);
 
@@ -80,35 +82,45 @@ Console.WriteLine(
 
 WaitForKeyPress();
 
-// Очистка второго списка персон
+// Очистка второго списка персон.
 secondList.Clear();
 //TODO: duplication +
 Console.WriteLine("\nВторой список персон:");
+
 if (secondList.Count == 0)
 {
 	Console.WriteLine("Персоны не добавлены. Второй список пуст");
 }
 
-// Демонстрация методов чтения и вывода данных персоны
+WaitForKeyPress();
+
+// Демонстрация методов чтения и вывода данных персоны.
 //TODO: duplication +
 Console.WriteLine("\nДемонстрация работы методов класса Person:");
 
+// Создание пустой персоны для последующего ввода данных.
 Person inputPerson = new Person();
 
+// Чтение данных персоны с клавиатуры.
 ReadPersonFromConsole(inputPerson);
+
 //TODO: duplication +
 Console.WriteLine("\nВведённые данные персоны:");
+
+// Вывод введённых данных персоны.
 PrintPerson(inputPerson);
 
 WaitForKeyPress();
 
-// Создание и вывод случайной персоны
+// Создание и вывод случайной персоны.
 //TODO: duplication +
 Console.WriteLine("\nСоздание случайной персоны:");
+
 Person randomPerson = Person.GetRandomPerson();
 
 PrintPerson(randomPerson);
 
+// Завершение программы.
 //TODO: duplication +
 Console.WriteLine("\nНажмите Enter для завершения программы.");
 Console.ReadLine();
@@ -121,6 +133,7 @@ Console.ReadLine();
 static void PrintPersonList(PersonList list, string header)
 {
 	Console.WriteLine(header);
+
 	for (int i = 0; i < list.Count; i++)
 	{
 		Person person = list.GetPersonAt(i);
@@ -129,11 +142,13 @@ static void PrintPersonList(PersonList list, string header)
 }
 
 /// <summary>
-/// Выводит сообщение и ждёт нажатия любой клавиши для продолжения.
+/// Выводит сообщение и ждёт нажатия любой клавиши для продолжения
 /// </summary>
 static void WaitForKeyPress()
 {
-	Console.WriteLine("\nНажмите любую клавишу для продолжения");
+	//TODO: duplication +
+	Console.WriteLine();
+	Console.WriteLine("Нажмите любую клавишу для продолжения");
 	Console.ReadKey();
 	Console.WriteLine();
 }
@@ -191,11 +206,23 @@ static void ReadPersonFromConsole(Person person)
 				"Введите пол (Male/Female): ",
 				input =>
 				{
-					if (!Enum.TryParse<Gender>(
-							input,
-							true,
-							out Gender gender) ||
-						!Enum.IsDefined(typeof(Gender), gender))
+					Gender gender;
+
+					if (string.Equals(
+						input,
+						nameof(Gender.Male),
+						StringComparison.OrdinalIgnoreCase))
+					{
+						gender = Gender.Male;
+					}
+					else if (string.Equals(
+						input,
+						nameof(Gender.Female),
+						StringComparison.OrdinalIgnoreCase))
+					{
+						gender = Gender.Female;
+					}
+					else
 					{
 						throw new ArgumentException(
 							"Введите Male или Female.");
@@ -209,32 +236,33 @@ static void ReadPersonFromConsole(Person person)
 	{
 		ActionHandler(action.Item1, action.Item2);
 	}
+}
 
-	/// <summary>
-	/// Повторяет запрос ввода до получения корректных данных
-	/// </summary>
-	/// <param name="message">Текст приглашения для ввода</param>
-	/// <param name="action">Действие для обработки введённых данных</param>
-	static void ActionHandler(string message, Action<string> action)
+/// <summary>
+/// Повторяет запрос ввода до получения корректных данных
+/// </summary>
+/// <param name="message">Текст приглашения для ввода</param>
+/// <param name="action">Действие для обработки введённых данных</param>
+static void ActionHandler(string message, Action<string> action)
+{
+	while (true)
 	{
-		while (true)
-		{
-			Console.Write(message);
-			string input = Console.ReadLine() ?? string.Empty;
+		Console.Write(message);
 
-			try
-			{
-				action(input);
-				return;
-			}
-			catch (ArgumentException exception)
-			{
-				Console.WriteLine($"Ошибка: {exception.Message}");
-			}
-			catch (FormatException exception)
-			{
-				Console.WriteLine($"Ошибка: {exception.Message}");
-			}
+		string input = Console.ReadLine() ?? string.Empty;
+
+		try
+		{
+			action(input);
+			return;
+		}
+		catch (ArgumentException exception)
+		{
+			Console.WriteLine($"Ошибка: {exception.Message}");
+		}
+		catch (FormatException exception)
+		{
+			Console.WriteLine($"Ошибка: {exception.Message}");
 		}
 	}
 }
