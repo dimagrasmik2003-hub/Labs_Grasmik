@@ -1,8 +1,5 @@
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Text.RegularExpressions;
 
 namespace Model
 {
@@ -22,6 +19,18 @@ namespace Model
 		private string _surname = string.Empty;
 
 		/// <summary>
+		/// Шаблон для проверки имени и фамилии на русские буквы
+		/// </summary>
+		private const string RussianNamePattern =
+			@"^[а-яА-ЯёЁ]+(?:-[а-яА-ЯёЁ]+)?$";
+
+		/// <summary>
+		/// Шаблон для проверки имени и фамилии на английские буквы
+		/// </summary>
+		private const string EnglishNamePattern =
+			@"^[a-zA-Z]+(?:-[a-zA-Z]+)?$";
+
+		/// <summary>
 		/// Возраст персоны
 		/// </summary>
 		private int _age;
@@ -32,8 +41,13 @@ namespace Model
 		public string FirstName
 		{
 			get { return _firstName; }
-			//TODO: validation
-			set { _firstName = value; }
+			//TODO: validation +
+			set
+			{
+				string validatedName = ValidateName(value, "Имя");
+				EnsureLanguage(validatedName, _surname);
+				_firstName = validatedName;
+			}
 		}
 
 		/// <summary>
@@ -42,8 +56,13 @@ namespace Model
 		public string Surname
 		{
 			get { return _surname; }
-			//TODO: validation
-			set { _surname = value; }
+			//TODO: validation +
+			set
+			{
+				string validatedSurname = ValidateName(value, "Фамилия");
+				EnsureLanguage(_firstName, validatedSurname);
+				_surname = validatedSurname;
+			}
 		}
 
 		/// <summary>
@@ -54,12 +73,15 @@ namespace Model
 			get { return _age; }
 			set
 			{
-				//TODO: validation
-
-				if (value >= 0)
+				//TODO: validation +
+				if (value < 0)
 				{
-					_age = value;
+					throw new ArgumentOutOfRangeException(
+						nameof(value),
+						"Возраст не может быть отрицательным.");
 				}
+
+				_age = value;
 			}
 		}
 
@@ -67,6 +89,13 @@ namespace Model
 		/// Возвращает или задает пол персоны
 		/// </summary>
 		public Gender Gender { get; set; }
+
+		/// <summary>
+		/// Создаёт пустую персону для последующего ввода данных
+		/// </summary>
+		public Person()
+		{
+		}
 
 		/// <summary>
 		/// Создаёт персону с заданными данными
@@ -83,9 +112,73 @@ namespace Model
 			Gender = gender;
 		}
 
-		//TODO: refactor +
+		/// <summary>
+		/// Проверяет корректность имени или фамилии и преобразует регистр
+		/// </summary>
+		/// <param name="value">Введённое имя или фамилия</param>
+		/// <param name="fieldName">Название проверяемого поля</param>
+		/// <returns>Проверенное значение с правильным регистром</returns>
+		/// <exception cref="ArgumentException">
+		/// Выбрасывается при пустом или некорректном значении
+		/// </exception>
+		private static string ValidateName(string value, string fieldName)
+		{
+			if (string.IsNullOrWhiteSpace(value))
+			{
+				throw new ArgumentException(
+					$"{fieldName} не может быть пустым или состоять только из пробелов.",
+					nameof(value));
+			}
 
-		//TODO: refactor +
+			bool isRussian = Regex.IsMatch(value, RussianNamePattern);
+			bool isEnglish = Regex.IsMatch(value, EnglishNamePattern);
+
+			if (!isRussian && !isEnglish)
+			{
+				throw new ArgumentException(
+					$"{fieldName} может содержать только русские или английские буквы. " +
+					"Двойное имя или фамилия указывается через дефис.",
+					nameof(value));
+			}
+
+			string[] nameParts = value.ToLowerInvariant().Split('-');
+
+			for (int i = 0; i < nameParts.Length; i++)
+			{
+				nameParts[i] =
+					char.ToUpperInvariant(nameParts[i][0]) +
+					nameParts[i].Substring(1);
+			}
+
+			return string.Join("-", nameParts);
+		}
+
+		/// <summary>
+		/// Проверяет, что имя и фамилия написаны на одном языке
+		/// </summary>
+		/// <param name="firstName">Проверенное имя персоны</param>
+		/// <param name="surname">Проверенная фамилия персоны</param>
+		/// <exception cref="ArgumentException">
+		/// Выбрасывается, если имя и фамилия используют разные алфавиты
+		/// </exception>
+		private static void EnsureLanguage(string firstName, string surname)
+		{
+			if (!string.IsNullOrEmpty(firstName) &&
+				!string.IsNullOrEmpty(surname))
+			{
+				bool firstNameIsRussian =
+					Regex.IsMatch(firstName, RussianNamePattern);
+
+				bool surnameIsRussian =
+					Regex.IsMatch(surname, RussianNamePattern);
+
+				if (firstNameIsRussian != surnameIsRussian)
+				{
+					throw new ArgumentException(
+						"Имя и фамилия должны быть написаны на одном языке.");
+				}
+			}
+		}
 
 		/// <summary>
 		/// Минимальный возраст для случайной генерации
@@ -116,7 +209,9 @@ namespace Model
 				: Gender.Female;
 
 			string[] names = gender == Gender.Male ? maleNames : femaleNames;
-			string[] surnames = gender == Gender.Male ? maleSurnames : femaleSurnames;
+			string[] surnames = gender == Gender.Male
+				? maleSurnames
+				: femaleSurnames;
 
 			string firstName = names[random.Next(names.Length)];
 			string surname = surnames[random.Next(surnames.Length)];

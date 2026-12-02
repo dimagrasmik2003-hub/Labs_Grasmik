@@ -1,55 +1,68 @@
 using Model;
+using System;
+using System.Collections.Generic;
 
+// Создание двух списков персон
 PersonList firstList = new PersonList();
 PersonList secondList = new PersonList();
 
+// Создание персон для первого списка
 Person firstPerson1 = new Person("Иван", "Иванов", 25, Gender.Male);
 Person firstPerson2 = new Person("Анна", "Петрова", 22, Gender.Female);
 Person firstPerson3 = new Person("Сергей", "Сидоров", 30, Gender.Male);
 
+// Добавление персон в первый список
 firstList.AddPerson(firstPerson1);
 firstList.AddPerson(firstPerson2);
 firstList.AddPerson(firstPerson3);
 
+// Создание персон для второго списка
 Person secondPerson1 = new Person("Мария", "Герасимова", 28, Gender.Female);
 Person secondPerson2 = new Person("Дмитрий", "Кондратьев", 35, Gender.Male);
 Person secondPerson3 = new Person("Елена", "Соловьёва", 26, Gender.Female);
 
+// Добавление персон во второй список
 secondList.AddPerson(secondPerson1);
 secondList.AddPerson(secondPerson2);
 secondList.AddPerson(secondPerson3);
 
+// Вывод исходного содержимого обоих списков
 PrintPersonList(firstList, "Первый список персон:");
 PrintPersonList(secondList, "Второй список персон:");
 
 WaitForKeyPress();
 
-Console.WriteLine();
+// Создание и добавление новой персоны в первый список
 Person newPerson = new Person(
 	"Елена", "Морозова", 27, Gender.Female);
 firstList.AddPerson(newPerson);
-PrintPersonList(firstList, "Первый список персон:");
+//TODO: duplication +
+PrintPersonList(firstList, "\nПервый список персон:");
 
 WaitForKeyPress();
 
+// Получение персоны из первого списка и добавление той же персоны во второй список
 Person copiedPerson = firstList.GetPersonAt(1);
 secondList.AddPerson(copiedPerson);
 
-Console.WriteLine();
+//TODO: duplication +
 Console.WriteLine(
-	$"Общий объект: {copiedPerson.FirstName} {copiedPerson.Surname}");
+	$"\nОбщий объект: {copiedPerson.FirstName} {copiedPerson.Surname}");
 Console.WriteLine(
 	"Один и тот же объект находится в обоих списках: " +
-	object.ReferenceEquals(firstList.GetPersonAt(1), secondList.GetPersonAt(3)));
+	object.ReferenceEquals(
+		firstList.GetPersonAt(1),
+		secondList.GetPersonAt(3)));
 
 WaitForKeyPress();
 
+// Удаление персоны из первого списка и проверка её наличия во втором списке
 Person delPerson = firstList.GetPersonAt(1);
 firstList.RemovePerson(delPerson);
 
-Console.WriteLine();
+//TODO: duplication +
 Console.WriteLine(
-	$"Персона, удаленная из первого списка: " +
+	$"\nПерсона, удаленная из первого списка: " +
 	$"{copiedPerson.FirstName} {copiedPerson.Surname}");
 Console.WriteLine(
 	"Количество персон в первом списке: " +
@@ -59,42 +72,45 @@ Console.WriteLine(
 	secondList.Count);
 Console.WriteLine(
 	$"Объект в конце второго списка: " +
-	$"{secondList.GetPersonAt(3).FirstName} {secondList.GetPersonAt(3).Surname}");
+	$"{secondList.GetPersonAt(3).FirstName} " +
+	$"{secondList.GetPersonAt(3).Surname}");
 Console.WriteLine(
 	"Объект из первого списка не был удален из второго списка: " +
 	object.ReferenceEquals(copiedPerson, secondList.GetPersonAt(3)));
 
 WaitForKeyPress();
 
+// Очистка второго списка персон
 secondList.Clear();
-Console.WriteLine();
-Console.WriteLine("Второй список персон:");
+//TODO: duplication +
+Console.WriteLine("\nВторой список персон:");
 if (secondList.Count == 0)
 {
 	Console.WriteLine("Персоны не добавлены. Второй список пуст");
 }
 
-Console.WriteLine();
-Console.WriteLine("Демонстрация работы методов класса Person:");
+// Демонстрация методов чтения и вывода данных персоны
+//TODO: duplication +
+Console.WriteLine("\nДемонстрация работы методов класса Person:");
 
-Person inputPerson = new Person(
-	"Тест", "Тестов", 20, Gender.Male);
+Person inputPerson = new Person();
 
 ReadPersonFromConsole(inputPerson);
-Console.WriteLine();
-Console.WriteLine("Введённые данные персоны:");
+//TODO: duplication +
+Console.WriteLine("\nВведённые данные персоны:");
 PrintPerson(inputPerson);
 
 WaitForKeyPress();
 
-Console.WriteLine();
-Console.WriteLine("Создание случайной персоны:");
+// Создание и вывод случайной персоны
+//TODO: duplication +
+Console.WriteLine("\nСоздание случайной персоны:");
 Person randomPerson = Person.GetRandomPerson();
 
 PrintPerson(randomPerson);
 
-Console.WriteLine();
-Console.WriteLine("Нажмите Enter для завершения программы.");
+//TODO: duplication +
+Console.WriteLine("\nНажмите Enter для завершения программы.");
 Console.ReadLine();
 
 /// <summary>
@@ -113,12 +129,11 @@ static void PrintPersonList(PersonList list, string header)
 }
 
 /// <summary>
-/// Выводит сообщение и ждёт нажатия любой клавиши для продолжения
+/// Выводит сообщение и ждёт нажатия любой клавиши для продолжения.
 /// </summary>
 static void WaitForKeyPress()
 {
-	Console.WriteLine();
-	Console.WriteLine("Нажмите любую клавишу для продолжения");
+	Console.WriteLine("\nНажмите любую клавишу для продолжения");
 	Console.ReadKey();
 	Console.WriteLine();
 }
@@ -142,12 +157,84 @@ static void PrintPerson(Person person)
 /// <param name="person">Персона, в которую записываются данные</param>
 static void ReadPersonFromConsole(Person person)
 {
-	Console.Write("Введите имя: ");
-	person.FirstName = Console.ReadLine() ?? string.Empty;
-	Console.Write("Введите фамилию: ");
-	person.Surname = Console.ReadLine() ?? string.Empty;
-	Console.Write("Введите возраст: ");
-	person.Age = int.Parse(Console.ReadLine() ?? string.Empty);
-	Console.Write("Введите пол (Male/Female): ");
-	person.Gender = Enum.Parse<Gender>(Console.ReadLine() ?? string.Empty);
+	List<Tuple<string, Action<string>>> actionList =
+		new List<Tuple<string, Action<string>>>()
+		{
+			new Tuple<string, Action<string>>(
+				"Введите имя: ",
+				input =>
+				{
+					person.FirstName = input;
+				}),
+
+			new Tuple<string, Action<string>>(
+				"Введите фамилию: ",
+				input =>
+				{
+					person.Surname = input;
+				}),
+
+			new Tuple<string, Action<string>>(
+				"Введите возраст: ",
+				input =>
+				{
+					if (!int.TryParse(input, out int age))
+					{
+						throw new FormatException(
+							"Возраст должен быть целым числом.");
+					}
+
+					person.Age = age;
+				}),
+
+			new Tuple<string, Action<string>>(
+				"Введите пол (Male/Female): ",
+				input =>
+				{
+					if (!Enum.TryParse<Gender>(
+							input,
+							true,
+							out Gender gender) ||
+						!Enum.IsDefined(typeof(Gender), gender))
+					{
+						throw new ArgumentException(
+							"Введите Male или Female.");
+					}
+
+					person.Gender = gender;
+				})
+		};
+
+	foreach (Tuple<string, Action<string>> action in actionList)
+	{
+		ActionHandler(action.Item1, action.Item2);
+	}
+
+	/// <summary>
+	/// Повторяет запрос ввода до получения корректных данных
+	/// </summary>
+	/// <param name="message">Текст приглашения для ввода</param>
+	/// <param name="action">Действие для обработки введённых данных</param>
+	static void ActionHandler(string message, Action<string> action)
+	{
+		while (true)
+		{
+			Console.Write(message);
+			string input = Console.ReadLine() ?? string.Empty;
+
+			try
+			{
+				action(input);
+				return;
+			}
+			catch (ArgumentException exception)
+			{
+				Console.WriteLine($"Ошибка: {exception.Message}");
+			}
+			catch (FormatException exception)
+			{
+				Console.WriteLine($"Ошибка: {exception.Message}");
+			}
+		}
+	}
 }
