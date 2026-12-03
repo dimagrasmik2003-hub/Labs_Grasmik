@@ -187,7 +187,7 @@ static void ReadPersonFromConsole(Person person)
 					if (!int.TryParse(input, out int age))
 					{
 						throw new FormatException(
-							"Возраст должен быть целым числом.");
+							"Введите возраст (от 0 до 120): ");
 					}
 
 					person.Age = age;

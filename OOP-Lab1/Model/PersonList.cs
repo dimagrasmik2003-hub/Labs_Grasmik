@@ -149,10 +149,13 @@ namespace Model
 		/// </exception>
 		private void ValidateIndex(int index)
 		{
-			//TODO: {}
+			//TODO: {} +
 			if (index < 0 || index >= _count)
+			{
 				throw new ArgumentOutOfRangeException(
 					nameof(index), "Индекс вне диапазона");
+			}
+
 		}
 	}
 }

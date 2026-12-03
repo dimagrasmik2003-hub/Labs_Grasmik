@@ -71,11 +71,11 @@ namespace Model
 			get { return _age; }
 			set
 			{
-				if (value < 0)
+				if (value < MinAge || value > MaxAge)
 				{
 					throw new ArgumentOutOfRangeException(
 						nameof(value),
-						"Возраст не может быть отрицательным.");
+						$"Возраст должен быть в диапазоне от {MinAge} до {MaxAge} лет.");
 				}
 
 				_age = value;
@@ -180,12 +180,12 @@ namespace Model
 		/// <summary>
 		/// Минимальный возраст для случайной генерации
 		/// </summary>
-		private const int MinRandomAge = 0;
+		private const int MinAge = 0;
 
 		/// <summary>
 		/// Максимальный возраст для случайной генерации
 		/// </summary>
-		private const int MaxRandomAge = 123;
+		private const int MaxAge = 120;
 
 		/// <summary>
 		/// Создаёт случайную персону
@@ -213,7 +213,7 @@ namespace Model
 			string firstName = names[random.Next(names.Length)];
 			string surname = surnames[random.Next(surnames.Length)];
 
-			int age = random.Next(MinRandomAge, MaxRandomAge);
+			int age = random.Next(MinAge, MaxAge + 1);
 
 			return new Person(firstName, surname, age, gender);
 		}
