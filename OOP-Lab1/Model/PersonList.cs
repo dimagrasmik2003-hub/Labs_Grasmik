@@ -82,7 +82,6 @@ namespace Model
 		/// <param name="index">Индекс удаляемой персоны</param>
 		public void RemovePersonAt(int index)
 		{
-			//TODO: duplication +
 			ValidateIndex(index);
 
 			for (int i = index; i < _count - 1; i++)
@@ -101,7 +100,6 @@ namespace Model
 		/// <returns>Персона по указанному индексу</returns>
 		public Person GetPersonAt(int index)
 		{
-			//TODO: duplication +
 			ValidateIndex(index);
 
 			return _persons[index];
@@ -151,6 +149,7 @@ namespace Model
 		/// </exception>
 		private void ValidateIndex(int index)
 		{
+			//TODO: {}
 			if (index < 0 || index >= _count)
 				throw new ArgumentOutOfRangeException(
 					nameof(index), "Индекс вне диапазона");

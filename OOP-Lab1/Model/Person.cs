@@ -41,7 +41,6 @@ namespace Model
 		public string FirstName
 		{
 			get { return _firstName; }
-			//TODO: validation +
 			set
 			{
 				string validatedName = ValidateName(value, "Имя");
@@ -56,7 +55,6 @@ namespace Model
 		public string Surname
 		{
 			get { return _surname; }
-			//TODO: validation +
 			set
 			{
 				string validatedSurname = ValidateName(value, "Фамилия");
@@ -73,7 +71,6 @@ namespace Model
 			get { return _age; }
 			set
 			{
-				//TODO: validation +
 				if (value < 0)
 				{
 					throw new ArgumentOutOfRangeException(

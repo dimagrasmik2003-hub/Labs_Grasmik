@@ -38,7 +38,6 @@ Person newPerson = new Person(
 	"Елена", "Морозова", 27, Gender.Female);
 
 firstList.AddPerson(newPerson);
-//TODO: duplication +
 PrintPersonList(firstList, "\nПервый список персон:");
 
 WaitForKeyPress();
@@ -47,7 +46,6 @@ WaitForKeyPress();
 Person copiedPerson = firstList.GetPersonAt(1);
 secondList.AddPerson(copiedPerson);
 
-//TODO: duplication +
 Console.WriteLine(
 	$"\nОбщий объект: {copiedPerson.FirstName} {copiedPerson.Surname}");
 Console.WriteLine(
@@ -62,7 +60,6 @@ WaitForKeyPress();
 Person delPerson = firstList.GetPersonAt(1);
 firstList.RemovePerson(delPerson);
 
-//TODO: duplication +
 Console.WriteLine(
 	$"\nПерсона, удаленная из первого списка: " +
 	$"{copiedPerson.FirstName} {copiedPerson.Surname}");
@@ -84,7 +81,6 @@ WaitForKeyPress();
 
 // Очистка второго списка персон.
 secondList.Clear();
-//TODO: duplication +
 Console.WriteLine("\nВторой список персон:");
 
 if (secondList.Count == 0)
@@ -95,7 +91,6 @@ if (secondList.Count == 0)
 WaitForKeyPress();
 
 // Демонстрация методов чтения и вывода данных персоны.
-//TODO: duplication +
 Console.WriteLine("\nДемонстрация работы методов класса Person:");
 
 // Создание пустой персоны для последующего ввода данных.
@@ -104,7 +99,6 @@ Person inputPerson = new Person();
 // Чтение данных персоны с клавиатуры.
 ReadPersonFromConsole(inputPerson);
 
-//TODO: duplication +
 Console.WriteLine("\nВведённые данные персоны:");
 
 // Вывод введённых данных персоны.
@@ -113,7 +107,6 @@ PrintPerson(inputPerson);
 WaitForKeyPress();
 
 // Создание и вывод случайной персоны.
-//TODO: duplication +
 Console.WriteLine("\nСоздание случайной персоны:");
 
 Person randomPerson = Person.GetRandomPerson();
@@ -121,7 +114,6 @@ Person randomPerson = Person.GetRandomPerson();
 PrintPerson(randomPerson);
 
 // Завершение программы.
-//TODO: duplication +
 Console.WriteLine("\nНажмите Enter для завершения программы.");
 Console.ReadLine();
 
@@ -146,7 +138,6 @@ static void PrintPersonList(PersonList list, string header)
 /// </summary>
 static void WaitForKeyPress()
 {
-	//TODO: duplication +
 	Console.WriteLine();
 	Console.WriteLine("Нажмите любую клавишу для продолжения");
 	Console.ReadKey();
